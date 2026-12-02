@@ -46,6 +46,10 @@ return [
         'student' => [
             'driver' => 'session',
             'provider' => 'students',
+        ],
+        'teacher' => [
+            'driver' => 'session',
+            'provider' => 'teachers',
         ]
     ],
 
@@ -74,6 +78,10 @@ return [
         'students' => [
             'driver' => 'eloquent',
             'model' => Student::class,
+        ],
+        'teachers' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Teacher::class,
         ],
 
 
@@ -112,6 +120,12 @@ return [
         'students' => [
             'provider' => 'students',
             'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'student_password_reset_tokens'),
+            'expire' => 60,
+            'throttle' => 60,
+        ],
+        'teachers' => [
+            'provider' => 'teachers',
+            'table' => env('AUTH_PASSWORD_RESET_TOKEN_TABLE', 'teacher_password_reset_tokens'),
             'expire' => 60,
             'throttle' => 60,
         ],

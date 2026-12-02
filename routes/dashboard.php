@@ -4,6 +4,7 @@ use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Dashboard\DepartmentsController;
 use App\Http\Controllers\Dashboard\FacultiesController;
 use App\Http\Controllers\Dashboard\StudentsController;
+use App\Http\Controllers\Dashboard\TeachersController;
 use App\Http\Controllers\Dashboard\TwoFactorAuthenticatableController;
 use Illuminate\Support\Facades\Route;
 use Melbedran\Multira\Facades\Multira;
@@ -33,6 +34,14 @@ Multira::routes(function(){
         Route::get('/students/{id}', [StudentsController::class, 'show'])->name('students.show');
 
 
+        // Teachers Routes
+        Route::get('/teachers', [TeachersController::class, 'index'])->name('teachers.index');
+        Route::get('/teachers/create', [TeachersController::class, 'create'])->name('teachers.create');
+        Route::post('/teachers', [TeachersController::class, 'store'])->name('teachers.store');
+        Route::get('/teachers/{id}/edit', [TeachersController::class, 'edit'])->name('teachers.edit');
+        Route::put('/teachers/{id}', [TeachersController::class, 'update'])->name('teachers.update');
+        Route::delete('/teachers/{id}', [TeachersController::class, 'destroy'])->name('teachers.destroy');
+        Route::get('/teachers/{id}', [TeachersController::class, 'show'])->name('teachers.show');
 
 
         // Faculties Routes

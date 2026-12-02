@@ -32,7 +32,16 @@ class FortifyServiceProvider extends ServiceProvider
             Config::set('fortify.passwords', 'students');
             Config::set('fortify.home', '/student/dashboard');
             Config::set('fortify.prefix', 'student');
-        } else {
+        }elseif($request->is('teacher/*'))  // users/faculties   users/students ,      users/departments
+        {
+            // Custom logic for users routes
+            Config::set('fortify.guard', 'teacher');
+            Config::set('fortify.passwords', 'teachers');
+            Config::set('fortify.home', '/teacher/dashboard');
+            Config::set('fortify.prefix', 'teacher');
+        }
+        
+        else {
             Config::set('fortify.guard', 'web');
             Config::set('fortify.passwords', 'users');
             Config::set('fortify.home', '/user/dashboard/index');
@@ -68,10 +77,17 @@ class FortifyServiceProvider extends ServiceProvider
                 ($credentialId ?: $request->session()->getId()) . '|' . $request->ip()
             );
         });
-        if (Config::get('fortify.guard') === 'student') {
+
+
+        $gurad = Config::get('fortify.guard');
+        if ($gurad === 'student') {
 
             Fortify::viewPrefix('students.auth.');
-        } else {
+        }elseif ($gurad === 'teacher') {
+
+            Fortify::viewPrefix('teachers.auth.');
+        }
+         else {
             Fortify::viewPrefix('auth.');
         }
     }

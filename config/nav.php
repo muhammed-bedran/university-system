@@ -23,6 +23,11 @@ return [
       'route'=> 'dashboard.students.index',
     ],
     [
+      'title' => 'dashboard.nav.teachers',
+      'icon' => 'nav-icon fas fa-chalkboard-teacher',
+      'route'=> 'dashboard.teachers.index',
+    ],
+    [
       'title' => 'dashboard.nav.two_factor',
       'icon' => 'nav-icon fas fa-lock',
       'route'=> 'dashboard.two-factor-auth.index',
